@@ -1,0 +1,53 @@
+x-service: &service
+  build: .
+  environment: &env
+    DOCUMENT_BACKEND: local
+    DOCUMENT_DIR: /data
+    DATABASE_URL: postgresql://documents:demo-only@db/documents
+  volumes: [files:/data]
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: documents
+      POSTGRES_PASSWORD: demo-only
+      POSTGRES_DB: documents
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "documents"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: .
+    environment: *env
+    command: python -m agent.db
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *service
+    environment:
+      <<: *env
+      DOCUMENT_KEY: ${DOCUMENT_KEY:-demo-user}
+      REVIEW_KEY: ${REVIEW_KEY:-demo-review}
+    ports: ["127.0.0.1:8010:8010"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/ready', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 15
+  worker:
+    <<: *service
+    environment:
+      <<: *env
+      PLANNER: local
+    command: python -m agent.worker
+    mem_limit: 512m
+    restart: unless-stopped
+volumes:
+  database:
+  files:

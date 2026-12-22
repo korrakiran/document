@@ -1,0 +1,176 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Document Agent private upload and asynchronous analysis workers
+Parameters:
+  BucketName:
+    Type: String
+    Description: Globally unique name for a new private bucket
+  WorkerSecret:
+    Type: String
+    Description: Secrets Manager secret name containing DATABASE_URL and OPENAI_API_KEY
+Globals:
+  Function:
+    Runtime: python3.12
+    CodeUri: .
+    Timeout: 180
+    MemorySize: 1024
+    Environment:
+      Variables:
+        DOCUMENT_BACKEND: aws
+        DOCUMENT_BUCKET: !Ref BucketName
+        PLANNER: openai
+        TOPIC_ARN: !Ref Topic
+        TEXTRACT_ROLE_ARN: !GetAtt Publisher.Arn
+        DATABASE_URL: !Sub '{{resolve:secretsmanager:${WorkerSecret}:SecretString:DATABASE_URL}}'
+        OPENAI_API_KEY: !Sub '{{resolve:secretsmanager:${WorkerSecret}:SecretString:OPENAI_API_KEY}}'
+Resources:
+  Dead:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 1080
+      MessageRetentionPeriod: 1209600
+  Uploads:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 1080
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt Dead.Arn
+        maxReceiveCount: 5
+  Completions:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 1080
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt Dead.Arn
+        maxReceiveCount: 5
+  BucketPolicyForQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref Uploads]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: s3.amazonaws.com}
+            Action: sqs:SendMessage
+            Resource: !GetAtt Uploads.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}'
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+  Documents:
+    Type: AWS::S3::Bucket
+    DependsOn: BucketPolicyForQueue
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Ref BucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      NotificationConfiguration:
+        QueueConfigurations:
+          - Event: s3:ObjectCreated:Put
+            Queue: !GetAtt Uploads.Arn
+            Filter:
+              S3Key:
+                Rules:
+                  - {Name: prefix, Value: uploads/}
+                  - {Name: suffix, Value: .pdf}
+  Topic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub 'AmazonTextract-${AWS::StackName}'
+  TopicPolicyForQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref Completions]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: sns.amazonaws.com}
+            Action: sqs:SendMessage
+            Resource: !GetAtt Completions.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !Ref Topic
+  Subscription:
+    Type: AWS::SNS::Subscription
+    DependsOn: TopicPolicyForQueue
+    Properties:
+      Protocol: sqs
+      Endpoint: !GetAtt Completions.Arn
+      TopicArn: !Ref Topic
+  Publisher:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: textract.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: PublishStatus
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: sns:Publish
+                Resource: !Ref Topic
+  Worker:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: agent.events.handler
+      ReservedConcurrentExecutions: 4
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [textract:StartDocumentAnalysis, textract:GetDocumentAnalysis]
+              Resource: '*'
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub 'arn:${AWS::Partition}:s3:::${BucketName}/uploads/*'
+            - Effect: Allow
+              Action: iam:PassRole
+              Resource: !GetAtt Publisher.Arn
+              Condition:
+                StringEquals:
+                  iam:PassedToService: textract.amazonaws.com
+      Events:
+        Uploaded:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt Uploads.Arn
+            BatchSize: 1
+            FunctionResponseTypes: [ReportBatchItemFailures]
+            ScalingConfig: {MaximumConcurrency: 2}
+        Completed:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt Completions.Arn
+            BatchSize: 1
+            FunctionResponseTypes: [ReportBatchItemFailures]
+            ScalingConfig: {MaximumConcurrency: 2}
+  FailureWorker:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: agent.events.exhausted
+      Events:
+        Exhausted:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt Dead.Arn
+            BatchSize: 1
+            FunctionResponseTypes: [ReportBatchItemFailures]
+            ScalingConfig: {MaximumConcurrency: 2}
+Outputs:
+  DocumentBucket:
+    Value: !Ref Documents

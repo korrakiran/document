@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 613.4320833333333 1699.715" width="613.4320833333333" height="1699.715" style="--bg:#FFFFFF;--fg:#27272A;background:var(--bg)">
+<style>
+
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="host" data-to="api" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="443.1839583333333,76.9 443.1839583333333,124.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="api" data-to="bucket" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="443.1839583333333,161.8 443.1839583333333,209.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="bucket" data-to="claim" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="443.1839583333333,246.70000000000002 443.1839583333333,294.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="claim" data-to="start" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="405.07029166666666,331.6 405.07029166666666,367.6 290.9198333333333,367.6 290.9198333333333,379.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="start" data-to="completion" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="290.9198333333333,433.40000000000003 290.9198333333333,481.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="completion" data-to="status" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="252.43566666666663,518.3 252.43566666666663,554.3 183.63799999999998,554.3 183.63799999999998,566.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="status" data-to="failed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="no" points="160.04933333333332,684.2433333333332 160.04933333333332,812.1320000000001 83.05816666666664,812.1320000000001 83.05816666666664,1509.0149999999999 354.1364583333333,1509.0149999999999 354.1364583333333,1529.4649999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="status" data-to="pages" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="yes" points="207.22666666666663,684.2433333333332 207.22666666666663,743.8320000000001 233.47966666666662,743.8320000000001 233.47966666666662,824.1320000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="pages" data-to="extract" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="233.47966666666662,877.932 233.47966666666662,925.932" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="extract" data-to="check" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="233.47966666666662,979.732 233.47966666666662,1027.732" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="check" data-to="commit" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="yes" points="196.18249999999995,1214.2178333333331 196.18249999999995,1355.8149999999998 155.3889166666666,1355.8149999999998 155.3889166666666,1497.0149999999999 139.4453333333333,1497.0149999999999 139.4453333333333,1529.4649999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="check" data-to="review" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="no or model failure" points="270.7768333333333,1214.2178333333331 270.7768333333333,1287.5149999999999 311.57041666666663,1287.5149999999999 311.57041666666663,1367.8149999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="review" data-to="commit" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="approved" points="273.33324999999996,1404.715 273.33324999999996,1497.0149999999999 206.28666666666663,1497.0149999999999 206.28666666666663,1529.4649999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="review" data-to="failed" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="rejected" points="349.8075833333333,1404.715 349.8075833333333,1457.6149999999998 375.23433333333327,1457.6149999999998 375.23433333333327,1525.9149999999997 395.9312083333333,1525.9149999999997 395.9312083333333,1529.4649999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="commit" data-to="done" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="172.86599999999999,1583.2649999999996 172.86599999999999,1622.8149999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="claim" data-to="dead" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="retries exhausted" points="481.2976249999999,331.6 481.2976249999999,915.1320000000001 504.33608333333325,915.1320000000001 504.33608333333325,1270.9149999999997 508.56674999999996,1270.9149999999997 508.56674999999996,1282.9149999999997" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="completion" data-to="dead" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="retries exhausted" points="329.404,518.3 329.404,812.1320000000001 400.1499166666666,812.1320000000001 400.1499166666666,1270.9149999999997 443.70141666666666,1270.9149999999997 443.70141666666666,1282.9149999999997" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="dead" data-to="failed" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="476.13408333333325,1319.8149999999998 476.1340833333333,1525.9149999999997 437.7259583333333,1525.9149999999997 437.7259583333333,1529.4649999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="status" data-to="failed" data-label="no">
+  <rect x="68.05816666666664" y="1447.715" width="29.53" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="82.82316666666664" y="1462.865" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">no</text>
+</g>
+<g class="edge-label" data-from="status" data-to="pages" data-label="yes">
+  <rect x="215.47966666666662" y="750.8320000000001" width="35.47" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="233.21466666666663" y="765.9820000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">yes</text>
+</g>
+<g class="edge-label" data-from="check" data-to="commit" data-label="yes">
+  <rect x="137.3889166666666" y="1447.715" width="35.47" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="155.12391666666662" y="1462.865" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">yes</text>
+</g>
+<g class="edge-label" data-from="check" data-to="review" data-label="no or model failure">
+  <rect x="260.07041666666663" y="1294.5149999999999" width="102.59200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="311.3664166666666" y="1309.665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">no or model failure</text>
+</g>
+<g class="edge-label" data-from="review" data-to="commit" data-label="approved">
+  <rect x="241.33324999999996" y="1447.715" width="63.982" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="273.32424999999995" y="1462.865" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">approved</text>
+</g>
+<g class="edge-label" data-from="review" data-to="failed" data-label="rejected">
+  <rect x="346.73433333333327" y="1464.6149999999998" width="56.854000000000006" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="375.1613333333333" y="1479.7649999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">rejected</text>
+</g>
+<g class="edge-label" data-from="claim" data-to="dead" data-label="retries exhausted">
+  <rect x="453.33608333333325" y="922.1320000000001" width="101.40400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="504.03808333333325" y="937.282" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">retries exhausted</text>
+</g>
+<g class="edge-label" data-from="completion" data-to="dead" data-label="retries exhausted">
+  <rect x="349.1499166666666" y="954.432" width="101.40400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="399.8519166666666" y="969.582" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">retries exhausted</text>
+</g>
+<g class="node" data-id="host" data-label="Host authorizes PDF upload" data-shape="rectangle">
+  <rect x="340.3284583333333" y="40" width="205.71099999999998" height="36.900000000000006" rx="0" ry="0" fill="#d6f5e8" stroke="#1f8061" stroke-width="0.75" />
+  <text x="443.1839583333333" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="#103d30" dy="4.55">Host authorizes PDF upload</text>
+</g>
+<g class="node" data-id="api" data-label="FastAPI · reserve PostgreSQL job" data-shape="rectangle">
+  <rect x="319.95095833333335" y="124.9" width="246.46599999999995" height="36.900000000000006" rx="0" ry="0" fill="#d6f5e8" stroke="#1f8061" stroke-width="0.75" />
+  <text x="443.1839583333333" y="143.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="#103d30" dy="4.55">FastAPI · reserve PostgreSQL job</text>
+</g>
+<g class="node" data-id="bucket" data-label="Private S3 object · job UUID" data-shape="rectangle">
+  <rect x="341.8104583333333" y="209.8" width="202.74699999999999" height="36.900000000000006" rx="0" ry="0" fill="#ede4ff" stroke="#7740aa" stroke-width="0.75" />
+  <text x="443.1839583333333" y="228.25" text-anchor="middle" font-size="13" font-weight="500" fill="#2d1942" dy="4.55">Private S3 object · job UUID</text>
+</g>
+<g class="node" data-id="claim" data-label="Upload SQS → Lambda · lock job" data-shape="rectangle">
+  <rect x="328.8429583333333" y="294.70000000000005" width="228.68199999999996" height="36.900000000000006" rx="0" ry="0" fill="#d6f5e8" stroke="#1f8061" stroke-width="0.75" />
+  <text x="443.1839583333333" y="313.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="#103d30" dy="4.55">Upload SQS → Lambda · lock job</text>
+</g>
+<g class="node" data-id="start" data-label="Textract · StartDocumentAnalysis
+FORMS + TABLES · idempotent token" data-shape="rectangle">
+  <rect x="159.53583333333336" y="379.6" width="262.7679999999999" height="53.800000000000004" rx="0" ry="0" fill="#deecff" stroke="#2872c6" stroke-width="0.75" />
+  <text x="290.9198333333333" y="406.5" text-anchor="middle" font-size="13" font-weight="500" fill="#152c45"><tspan x="290.9198333333333" dy="-3.9000000000000012">Textract · StartDocumentAnalysis</tspan><tspan x="290.9198333333333" dy="16.900000000000002">FORMS + TABLES · idempotent token</tspan></text>
+</g>
+<g class="node" data-id="completion" data-label="SNS → completion SQS → Lambda" data-shape="rectangle">
+  <rect x="175.46733333333333" y="481.40000000000003" width="230.90499999999997" height="36.900000000000006" rx="0" ry="0" fill="#d6f5e8" stroke="#1f8061" stroke-width="0.75" />
+  <text x="290.9198333333333" y="499.85" text-anchor="middle" font-size="13" font-weight="500" fill="#103d30" dy="4.55">SNS → completion SQS → Lambda</text>
+</g>
+<g class="node" data-id="status" data-label="Succeeded?" data-shape="diamond">
+  <polygon points="183.63799999999998,566.3 254.40399999999997,637.0659999999999 183.63799999999998,707.8319999999999 112.87199999999999,637.0659999999999" fill="#fff1c7" stroke="#b37b15" stroke-width="0.75" />
+  <text x="183.63799999999998" y="637.0659999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#522f08" dy="4.55">Succeeded?</text>
+</g>
+<g class="node" data-id="failed" data-label="Failed · show reason" data-shape="rectangle">
+  <rect x="312.3417083333333" y="1529.4649999999997" width="167.17899999999997" height="36.900000000000006" rx="0" ry="0" fill="#ffe4df" stroke="#bb4433" stroke-width="0.75" />
+  <text x="395.9312083333333" y="1547.9149999999997" text-anchor="middle" font-size="13" font-weight="500" fill="#51241e" dy="4.55">Failed · show reason</text>
+</g>
+<g class="node" data-id="pages" data-label="GetDocumentAnalysis
+Read all pages and line IDs" data-shape="rectangle">
+  <rect x="135.07016666666664" y="824.1320000000001" width="196.819" height="53.800000000000004" rx="0" ry="0" fill="#ede4ff" stroke="#7740aa" stroke-width="0.75" />
+  <text x="233.47966666666662" y="851.032" text-anchor="middle" font-size="13" font-weight="500" fill="#2d1942"><tspan x="233.47966666666662" dy="-3.9000000000000012">GetDocumentAnalysis</tspan><tspan x="233.47966666666662" dy="16.900000000000002">Read all pages and line IDs</tspan></text>
+</g>
+<g class="node" data-id="extract" data-label="LangGraph · propose
+GPT-5.4 mini · typed fields" data-shape="rectangle">
+  <rect x="137.29316666666665" y="925.932" width="192.37299999999996" height="53.800000000000004" rx="0" ry="0" fill="#deecff" stroke="#2872c6" stroke-width="0.75" />
+  <text x="233.47966666666662" y="952.832" text-anchor="middle" font-size="13" font-weight="500" fill="#152c45"><tspan x="233.47966666666662" dy="-3.9000000000000012">LangGraph · propose</tspan><tspan x="233.47966666666662" dy="16.900000000000002">GPT-5.4 mini · typed fields</tspan></text>
+</g>
+<g class="node" data-id="check" data-label="Valid fields, exact evidence
+and high confidence?" data-shape="diamond">
+  <polygon points="233.47966666666662,1027.732 345.3711666666666,1139.6235 233.47966666666662,1251.5149999999999 121.58816666666662,1139.6235" fill="#fff1c7" stroke="#b37b15" stroke-width="0.75" />
+  <text x="233.47966666666662" y="1139.6235" text-anchor="middle" font-size="13" font-weight="500" fill="#522f08"><tspan x="233.47966666666662" dy="-3.9000000000000012">Valid fields, exact evidence</tspan><tspan x="233.47966666666662" dy="16.900000000000002">and high confidence?</tspan></text>
+</g>
+<g class="node" data-id="commit" data-label="PostgreSQL transaction
+One result + one notification" data-shape="rectangle">
+  <rect x="72.60399999999998" y="1529.4649999999997" width="200.52399999999997" height="53.800000000000004" rx="0" ry="0" fill="#ede4ff" stroke="#7740aa" stroke-width="0.75" />
+  <text x="172.86599999999999" y="1556.3649999999998" text-anchor="middle" font-size="13" font-weight="500" fill="#2d1942"><tspan x="172.86599999999999" dy="-3.9000000000000012">PostgreSQL transaction</tspan><tspan x="172.86599999999999" dy="16.900000000000002">One result + one notification</tspan></text>
+</g>
+<g class="node" data-id="review" data-label="Staff review · PDF and evidence" data-shape="rectangle">
+  <rect x="196.85891666666663" y="1367.8149999999998" width="229.423" height="36.900000000000006" rx="0" ry="0" fill="#fff1c7" stroke="#b37b15" stroke-width="0.75" />
+  <text x="311.57041666666663" y="1386.2649999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#522f08" dy="4.55">Staff review · PDF and evidence</text>
+</g>
+<g class="node" data-id="done" data-label="Owner notification and JSON download" data-shape="rectangle">
+  <rect x="40" y="1622.8149999999998" width="265.73199999999997" height="36.900000000000006" rx="0" ry="0" fill="#d6f5e8" stroke="#1f8061" stroke-width="0.75" />
+  <text x="172.86599999999999" y="1641.2649999999999" text-anchor="middle" font-size="13" font-weight="500" fill="#103d30" dy="4.55">Owner notification and JSON download</text>
+</g>
+<g class="node" data-id="dead" data-label="Dead-letter SQS → Lambda" data-shape="rectangle">
+  <rect x="378.8360833333333" y="1282.9149999999997" width="194.59599999999995" height="36.900000000000006" rx="0" ry="0" fill="#ffe4df" stroke="#bb4433" stroke-width="0.75" />
+  <text x="476.13408333333325" y="1301.3649999999998" text-anchor="middle" font-size="13" font-weight="500" fill="#51241e" dy="4.55">Dead-letter SQS → Lambda</text>
+</g>
+</svg>

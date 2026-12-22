@@ -1,0 +1,29 @@
+flowchart TD
+  host["Host authorizes PDF upload"] --> api["FastAPI · reserve PostgreSQL job"]
+  api --> bucket["Private S3 object · job UUID"]
+  bucket --> claim["Upload SQS → Lambda · lock job"]
+  claim --> start["Textract · StartDocumentAnalysis<br/>FORMS + TABLES · idempotent token"]
+  start --> completion["SNS → completion SQS → Lambda"]
+  completion --> status{"Succeeded?"}
+  status -->|no| failed["Failed · show reason"]
+  status -->|yes| pages["GetDocumentAnalysis<br/>Read all pages and line IDs"]
+  pages --> extract["LangGraph · propose<br/>GPT-5.4 mini · typed fields"]
+  extract --> check{"Valid fields, exact evidence<br/>and high confidence?"}
+  check -->|yes| commit["PostgreSQL transaction<br/>One result + one notification"]
+  check -->|no or model failure| review["Staff review · PDF and evidence"]
+  review -->|approved| commit
+  review -->|rejected| failed
+  commit --> done["Owner notification and JSON download"]
+  claim -.->|retries exhausted| dead["Dead-letter SQS → Lambda"]
+  completion -.->|retries exhausted| dead
+  dead --> failed
+  classDef model fill:#deecff,stroke:#2872c6,color:#152c45
+  classDef data fill:#ede4ff,stroke:#7740aa,color:#2d1942
+  classDef gate fill:#fff1c7,stroke:#b37b15,color:#522f08
+  classDef good fill:#d6f5e8,stroke:#1f8061,color:#103d30
+  classDef bad fill:#ffe4df,stroke:#bb4433,color:#51241e
+  class start,extract model
+  class bucket,pages,commit data
+  class review,status,check gate
+  class api,claim,completion,done,host good
+  class failed,dead bad
